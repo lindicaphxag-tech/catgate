@@ -89,3 +89,41 @@ teacher is confidently wrong — experiment 2 constructs that case and shows
 confidence gating retaining 98% of its coverage while losing 8.5 accuracy
 points, whereas the certificate closes the four corrupted classes and keeps
 36% coverage with no loss.
+
+## Second stage: bounding the strength choice
+
+The gate fixes `where`. It says nothing about `how hard`, and experiments 6-7
+show the amount matters more than the decision: with `alpha` fixed at 2.0 the
+certified gate reaches 0.846 against 0.896 for cross-entropy; with `alpha`
+selected on calibration it reaches 0.908.
+
+**Theorem 3 (strength selection).** Let `A` be a grid of `K` strengths and let
+`alpha*` maximise calibration accuracy over `n` i.i.d. calibration samples. Then
+with probability at least `1 - delta`,
+
+    acc_test(alpha*) >= max_{alpha in A} acc_test(alpha) - 2 sqrt(log(2K/delta)/(2n)).
+
+*Proof.* Hoeffding for a fixed `alpha` at failure probability `delta/K`, then a
+union bound over the grid; on the joint event
+`acc_test(alpha*) >= acc_cal(alpha*) - eps >= acc_cal(alpha) - eps >= acc_test(alpha) - 2eps`.
+
+The bound is independent of `|U|` and of the gate's `delta`, so the
+conservativeness paid in the `where` decision does not propagate into the
+`how hard` decision. With `K = 4`, `n = 300`, `delta = 0.05`, `2eps = 0.14`,
+matching the observed calibration-to-test spread (0.902 vs 0.908).
+
+## How validity fails to imply usability
+
+**Proposition 2.** A unit with `Delta_u > 0` can still be harmful for the
+distillation objective. Take one unit whose samples all carry label `y`, with
+subpopulations `A`, `B`. Student errs on all of `B`, none of `A`; teacher errs on
+none of `B`, all of `A`, so `Delta_u = (|B| - |A|)/n > 0` when `|B| > |A|`. If the
+teacher's soft target on `B` puts mass 0.3 on a wrong class, the KD optimum on
+`B` is a mixture whose expected cross-entropy exceeds the student's current value.
+The certificate controls a 0/1 quantity; the objective optimises a log-loss
+quantity.
+
+The repair: certify the loss that is optimised — a bounded log-loss or a KL
+advantage — rather than accuracy. The machinery (paired counts, CP bound,
+Bonferroni, sequential allocation) is unchanged; only the paired statistic changes.
+That is the open theorem, not a footnote.

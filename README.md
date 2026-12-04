@@ -27,6 +27,17 @@ sequential certificate that can stop probing early.
 | `exp2` few-shot digits | 30 shots/class, teacher confidently wrong on 4/10 classes | always-distill 0.850, confidence-gate 0.853 | **CAT 0.935** vs CE 0.938 |
 | `exp3` on-policy distillation | 12 contexts, teacher wrong on 4 | always 0.667, no-distill 1.000 | **CAT 1.000**, gate opens exactly the 8 good contexts |
 | `exp4` embodied advice | 12 decision contexts, teacher wrong on 4 | always regret 810, no-advice 619 | **CAT regret 427** (−31% vs no advice) |
+| `exp5` falsification log | 3 exaggerated claims, 4 lines | — | 100× probe claim → **1.6×** measured; multiplicity control only bites at |U| = 100 |
+| `exp6` strength stage | LCB-conditioned α, 5 teacher personalities | α fixed at 2.0 → 0.846 | **0.846 → 0.908** when α is calibrated |
+| `exp7` calibrated strength | α from {0.25,0.5,1,2} on calibration | CE 0.896, always 0.578 (swapped teacher) | **0.908**, zero harmful openings |
+| `exp8` four domains | digits, breast cancer, wine, 20NG text | uniform distill collapses up to 51 pts | **matches or beats CE on all four**, FDP 0.000 |
+| `exp9` probe budget | coverage vs calibration probes per unit | — | below ~40–60 probes/unit the gate certifies **nothing** |
+
+Two stages, one rule: the certificate decides *where* to transfer (`LCB > 0`),
+and a calibration-selected strength decides *how hard* (`alpha` from a grid, frozen
+before test). The second stage carries its own bound —
+`2 sqrt(log(2K/delta)/2n)` — so the gate's conservativeness does not propagate
+into the strength decision. See `paper/catgate.md` §3.5 and Theorem 3.
 
 The confidence gate fails in `exp2` because the teacher is *confident and wrong*;
 the certificate does not, because it measures paired correctness instead.
@@ -72,10 +83,15 @@ python experiments/exp1_certificate.py   # ~6 s
 python experiments/exp2_digits.py        # ~12 s
 python experiments/exp3_opd.py           # ~5 s
 python experiments/exp4_advice.py        # ~5 s
+python experiments/exp5_extreme.py       # ~23 s (falsification log)
+python experiments/exp6_alpha.py         # ~24 s (LCB-conditioned strength)
+python experiments/exp7_calibrated.py    # ~33 s (calibration-selected strength)
+python experiments/exp8_crossdomain.py   # ~32 s (four domains)
+python experiments/exp9_probes.py        # ~40 s (coverage vs probes)
 python -m pytest tests -q
 ```
 
-All experiments are single-threaded and finish in under a minute on two CPU
+All experiments are single-threaded and finish in under two minutes on two CPU
 cores. Results land in `experiments/results/*.json`.
 
 ## What this is not
@@ -84,12 +100,14 @@ The certificate is a statement about the *calibration distribution*. Under
 distribution shift the guarantee degrades, and the honest remedy is to
 re-calibrate on target data (the sequential gate is built for exactly that).
 The bound is conservative at small probe counts: `exp1` shows the power cost
-explicitly rather than hiding it.
+explicitly rather than hiding it, and `exp9` shows that below roughly 40–60
+probes per unit the gate certifies nothing at all and the system silently
+defaults to cross-entropy.
 
 ## Files
 
-- `docs/theory.md` — definitions, theorem, proof, and assumptions.
+- `docs/theory.md` — definitions, theorems (validity, optional stopping, strength selection), proofs, assumptions.
 - `paper/catgate.md` — manuscript draft positioning against the 2026 gating line of work.
-- `experiments/` — four runs, each writing a JSON result file.
+- `experiments/` — nine runs, each writing a JSON result file.
 
 MIT licensed.
