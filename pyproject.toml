@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catgate"
+version = "0.1.0"
+description = "Certified Advantage Transfer: finite-sample gated distillation and advice transfer"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Zhibo Zhang", email = "24061721@hdu.edu.cn"}]
+keywords = ["distillation", "on-policy", "knowledge-transfer", "confidence-sequence", "eeg", "embodied"]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.0"]
+fast = ["scipy>=1.8"]
+dev = ["pytest>=7", "scipy>=1.8", "torch>=2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
