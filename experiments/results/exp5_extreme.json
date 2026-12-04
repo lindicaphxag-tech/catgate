@@ -1,0 +1,271 @@
+{
+  "L1": {
+    "fixed_60": {
+      "trial_violation_rate": 0.0,
+      "mean_harmful_units_opened": 0.0,
+      "mean_power": 0.9099999999999999,
+      "mean_probes": 600.0
+    },
+    "fixed_400": {
+      "trial_violation_rate": 0.0,
+      "mean_harmful_units_opened": 0.0,
+      "mean_power": 1.0,
+      "mean_probes": 4000.0
+    },
+    "sequential": {
+      "trial_violation_rate": 0.0,
+      "mean_harmful_units_opened": 0.0,
+      "mean_power": 1.0,
+      "mean_probes": 2549.1666666666665
+    },
+    "speedup_vs_fixed60": 0.2353710362863681,
+    "speedup_vs_fixed400": 1.5691402419091207,
+    "protocol": {
+      "n_units": 10,
+      "n_trials": 60,
+      "delta": 0.05,
+      "helpful": 0.3,
+      "harmful": -0.1,
+      "min_n": 20,
+      "max_n": 400,
+      "step": 10
+    }
+  },
+  "L2": {
+    "full": {
+      "trial_violation_rate": 0.0,
+      "mean_harmful_units_opened": 0.0,
+      "mean_power": 0.8699999999999999
+    },
+    "no_bonferroni": {
+      "trial_violation_rate": 0.0,
+      "mean_harmful_units_opened": 0.0,
+      "mean_power": 0.9866666666666667
+    },
+    "normal_approx": {
+      "trial_violation_rate": 0.0,
+      "mean_harmful_units_opened": 0.0,
+      "mean_power": 0.9866666666666667
+    },
+    "mean": {
+      "trial_violation_rate": 0.4166666666666667,
+      "mean_harmful_units_opened": 0.4166666666666667,
+      "mean_power": 1.0
+    },
+    "protocol": {
+      "n_units": 10,
+      "n_trials": 60,
+      "probes_per_unit": 60,
+      "delta": 0.05
+    }
+  },
+  "L3": {
+    "good": {
+      "teacher_test_acc": 0.9648148148148148,
+      "mean_true_harmful_units": 1.0,
+      "policies": {
+        "ce": {
+          "accuracy": 0.9012345679012346,
+          "fdp": 0.0
+        },
+        "always": {
+          "accuracy": 0.9246913580246914,
+          "fdp": 0.10000000000000002
+        },
+        "conf": {
+          "accuracy": 0.9067901234567901,
+          "fdp": 0.0
+        },
+        "cat": {
+          "accuracy": 0.9018518518518519,
+          "fdp": 0.0
+        }
+      }
+    },
+    "swap4": {
+      "teacher_test_acc": 0.5888888888888889,
+      "mean_true_harmful_units": 2.0,
+      "policies": {
+        "ce": {
+          "accuracy": 0.9012345679012346,
+          "fdp": 0.0
+        },
+        "always": {
+          "accuracy": 0.5895061728395062,
+          "fdp": 0.20000000000000004
+        },
+        "conf": {
+          "accuracy": 0.5888888888888889,
+          "fdp": 0.2074074074074074
+        },
+        "cat": {
+          "accuracy": 0.8475308641975309,
+          "fdp": 0.0
+        }
+      }
+    },
+    "weak": {
+      "teacher_test_acc": 0.9006172839506172,
+      "mean_true_harmful_units": 1.0,
+      "policies": {
+        "ce": {
+          "accuracy": 0.9012345679012346,
+          "fdp": 0.0
+        },
+        "always": {
+          "accuracy": 0.8858024691358025,
+          "fdp": 0.10000000000000002
+        },
+        "conf": {
+          "accuracy": 0.8839506172839506,
+          "fdp": 0.0
+        },
+        "cat": {
+          "accuracy": 0.8814814814814814,
+          "fdp": 0.0
+        }
+      }
+    },
+    "noisy30": {
+      "teacher_test_acc": 0.9469135802469135,
+      "mean_true_harmful_units": 1.0,
+      "policies": {
+        "ce": {
+          "accuracy": 0.9012345679012346,
+          "fdp": 0.0
+        },
+        "always": {
+          "accuracy": 0.928395061728395,
+          "fdp": 0.10000000000000002
+        },
+        "conf": {
+          "accuracy": 0.9012345679012346,
+          "fdp": 0.0
+        },
+        "cat": {
+          "accuracy": 0.9203703703703704,
+          "fdp": 0.0
+        }
+      }
+    },
+    "half": {
+      "teacher_test_acc": 0.3814814814814815,
+      "mean_true_harmful_units": 2.0,
+      "policies": {
+        "ce": {
+          "accuracy": 0.9012345679012346,
+          "fdp": 0.0
+        },
+        "always": {
+          "accuracy": 0.39938271604938275,
+          "fdp": 0.20000000000000004
+        },
+        "conf": {
+          "accuracy": 0.3919753086419753,
+          "fdp": 0.14814814814814814
+        },
+        "cat": {
+          "accuracy": 0.8783950617283951,
+          "fdp": 0.0
+        }
+      }
+    }
+  },
+  "L4": {
+    "digits": {
+      "teacher_test_acc": 0.5888888888888889,
+      "mean_true_harmful_units": 2.0,
+      "policies": {
+        "ce": {
+          "accuracy": 0.9012345679012346,
+          "fdp": 0.0
+        },
+        "always": {
+          "accuracy": 0.5895061728395062,
+          "fdp": 0.20000000000000004
+        },
+        "conf": {
+          "accuracy": 0.5888888888888889,
+          "fdp": 0.2074074074074074
+        },
+        "cat": {
+          "accuracy": 0.8475308641975309,
+          "fdp": 0.0
+        }
+      }
+    },
+    "breast_cancer": {
+      "teacher_test_acc": 0.3742690058479532,
+      "mean_true_harmful_units": 1.0,
+      "policies": {
+        "ce": {
+          "accuracy": 0.8986354775828459,
+          "fdp": 0.0
+        },
+        "always": {
+          "accuracy": 0.3742690058479532,
+          "fdp": 0.5
+        },
+        "conf": {
+          "accuracy": 0.3742690058479532,
+          "fdp": 0.5
+        },
+        "cat": {
+          "accuracy": 0.8986354775828459,
+          "fdp": 0.0
+        }
+      }
+    },
+    "wine": {
+      "teacher_test_acc": 0.7222222222222222,
+      "mean_true_harmful_units": 1.0,
+      "policies": {
+        "ce": {
+          "accuracy": 0.9382716049382717,
+          "fdp": 0.0
+        },
+        "always": {
+          "accuracy": 0.6975308641975309,
+          "fdp": 0.3333333333333333
+        },
+        "conf": {
+          "accuracy": 0.6975308641975309,
+          "fdp": 0.3333333333333333
+        },
+        "cat": {
+          "accuracy": 0.9382716049382717,
+          "fdp": 0.0
+        }
+      }
+    }
+  },
+  "wall_seconds": 22.9,
+  "L2_stress": {
+    "full": {
+      "trial_violation_rate": 0.0,
+      "mean_harmful_units_opened": 0.0,
+      "mean_power": 0.6890000000000001
+    },
+    "no_bonferroni": {
+      "trial_violation_rate": 0.05,
+      "mean_harmful_units_opened": 0.05,
+      "mean_power": 0.9880000000000001
+    },
+    "normal_approx": {
+      "trial_violation_rate": 0.05,
+      "mean_harmful_units_opened": 0.05,
+      "mean_power": 0.9894999999999999
+    },
+    "mean": {
+      "trial_violation_rate": 1.0,
+      "mean_harmful_units_opened": 4.9,
+      "mean_power": 1.0
+    },
+    "protocol": {
+      "n_units": 100,
+      "n_trials": 40,
+      "probes_per_unit": 60,
+      "delta": 0.05
+    }
+  }
+}
