@@ -217,7 +217,7 @@ decision. With `K = 4`, `n = 300` per class, `δ = 0.05`, `2ε ≈ 0.14`, which 
 the observed spread between calibration and test accuracy (0.902 vs 0.908 on the
 swapped-label teacher).
 
-**Proposition 1 (accuracy advantage is not target usability).** A unit with
+**Proposition 2 (accuracy advantage is not target usability).** A unit with
 `Δ_u > 0` can still be harmful under the distillation objective. Consider a unit
 whose samples all carry label `y`, split into two subpopulations `A` and `B`. Let
 the student err on all of `B` and on none of `A`, and let the teacher err on none
@@ -317,7 +317,7 @@ five seeds, `α` chosen from `{0.25, 0.5, 1.0, 2.0}` on calibration only.
 False-discovery proportion among opened units is 0.000 for every teacher (the
 confidence gate reaches 0.207 and 0.148 on the two swapped teachers). The
 selected strength spans an 8× range across teachers, which is the empirical
-statement of Proposition 1: the amount of teacher that can be absorbed is set by
+statement of Proposition 2: the amount of teacher that can be absorbed is set by
 how usable its soft targets are, not by how much more accurate it is.
 
 ### 5.6 Four domains (exp8)
@@ -393,14 +393,14 @@ nothing at all, and the composition defaults to CE. Anyone reading coverage as
 "the teacher is good on 36% of classes" is reading the wrong variable.
 
 **Validity and usability are different certificates.** A unit can be certified
-more accurate and still be a bad distillation target (Proposition 1), which is
+more accurate and still be a bad distillation target (Proposition 2), which is
 why the strength stage moved the swapped-label result from 0.846 to 0.908 without
 changing a single open/closed decision.
 
 ## 7 Limitations
 
 **The certificate is about a different loss than the objective.** It bounds the
-difference in 0/1 error; distillation optimises a KL. Proposition 1 shows a unit
+difference in 0/1 error; distillation optimises a KL. Proposition 2 shows a unit
 can be certified more accurate and still be a bad target. Our repair — calibrate
 the strength — is empirical and bounded (Theorem 3), not a certificate on the
 quantity that is optimised. Certifying a bounded log-loss advantage directly is
