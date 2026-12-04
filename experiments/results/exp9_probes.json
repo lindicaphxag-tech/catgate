@@ -1,0 +1,112 @@
+{
+  "digits": {
+    "20": {
+      "coverage": 0.0,
+      "fdp": 0.0,
+      "units_total": 10
+    },
+    "40": {
+      "coverage": 5.333333333333333,
+      "fdp": 0.0,
+      "units_total": 10
+    },
+    "80": {
+      "coverage": 5.333333333333333,
+      "fdp": 0.0,
+      "units_total": 10
+    },
+    "160": {
+      "coverage": 5.333333333333333,
+      "fdp": 0.0,
+      "units_total": 10
+    }
+  },
+  "breast_cancer": {
+    "20": {
+      "coverage": 0.0,
+      "fdp": 0.0,
+      "units_total": 2
+    },
+    "40": {
+      "coverage": 0.0,
+      "fdp": 0.0,
+      "units_total": 2
+    },
+    "80": {
+      "coverage": 0.0,
+      "fdp": 0.0,
+      "units_total": 2
+    },
+    "160": {
+      "coverage": 0.0,
+      "fdp": 0.0,
+      "units_total": 2
+    }
+  },
+  "wine": {
+    "20": {
+      "coverage": 0.0,
+      "fdp": 0.0,
+      "units_total": 3
+    },
+    "40": {
+      "coverage": 0.0,
+      "fdp": 0.0,
+      "units_total": 3
+    },
+    "80": {
+      "coverage": 0.0,
+      "fdp": 0.0,
+      "units_total": 3
+    },
+    "160": {
+      "coverage": 0.0,
+      "fdp": 0.0,
+      "units_total": 3
+    }
+  },
+  "news20": {
+    "20": {
+      "coverage": 0.0,
+      "fdp": 0.0,
+      "units_total": 4
+    },
+    "40": {
+      "coverage": 0.3333333333333333,
+      "fdp": 0.0,
+      "units_total": 4
+    },
+    "80": {
+      "coverage": 1.0,
+      "fdp": 0.0,
+      "units_total": 4
+    },
+    "160": {
+      "coverage": 1.0,
+      "fdp": 0.0,
+      "units_total": 4
+    }
+  },
+  "protocol": {
+    "budgets": [
+      20,
+      40,
+      80,
+      160
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "delta": 0.05,
+    "tau": 0.0,
+    "domain_unit_counts": {
+      "digits": 10,
+      "breast_cancer": 2,
+      "wine": 3,
+      "news20": 4
+    }
+  },
+  "wall_seconds": 40.0
+}
